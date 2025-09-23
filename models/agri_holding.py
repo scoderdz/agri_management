@@ -1,0 +1,44 @@
+from odoo import models, fields, _
+
+class AgriHolding(models.Model):
+    _name = "agri.holding"
+    _description = _("Agricultural Holding")
+    _order = "name"
+
+    name = fields.Char(
+        string=_("Name"),
+        required=True,
+        help=_("Name of the agricultural holding."),
+    )
+    code = fields.Char(
+        string=_("Code"),
+        required=True,
+        unique=True,
+        help=_("Unique code for the agricultural holding."),
+    )
+    address = fields.Text(
+        string=_("Address"),
+        help=_("Address of the agricultural holding."),
+    )
+    location = fields.Char(
+        string=_("Location"),
+        help=_("Geographical location of the holding."),
+    )
+    manager_id = fields.Many2one(
+        comodel_name="res.partner",
+        string=_("Manager"),
+        domain=[("is_manager", "=", True)],
+        help=_("The manager associated with this holding."),
+    )
+    size_hectares = fields.Float(
+        string=_("Size (hectares)"),
+        help=_("Total size of the agricultural holding in hectares."),
+    )
+ 
+    _sql_constraints = [
+        (
+            "code_unique",
+            "unique(code)",
+            "The code must be unique across all agricultural holdings.",
+        ),
+    ]
