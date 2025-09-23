@@ -34,7 +34,12 @@ class AgriHolding(models.Model):
         string=_("Size (hectares)"),
         help=_("Total size of the agricultural holding in hectares."),
     )
- 
+    plots_ids = fields.One2many(
+        comodel_name="agri.plot",
+        inverse_name="holding_id",
+        string=_("Plots"),
+        help=_("All plots belonging to this agricultural holding."),
+    )
     _sql_constraints = [
         (
             "code_unique",
