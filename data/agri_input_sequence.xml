@@ -1,0 +1,8 @@
+<odoo>
+    <record id="seq_agri_input_usage" model="ir.sequence">
+        <field name="name">Agricultural Input Usage</field>
+        <field name="code">agri.input.usage</field>
+        <field name="prefix">INP/</field>
+        <field name="padding">5</field>
+    </record>
+</odoo>
