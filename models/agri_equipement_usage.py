@@ -18,6 +18,24 @@ class AgriEquipmentUsage(models.Model):
 
     task_id = fields.Many2one('project.task', string=_('Related Task'), ondelete='set null')
 
+    cycle_id = fields.Many2one(
+        'agri.cycle',
+        related='task_id.cycle_id',
+        store=True,
+        readonly=True,
+        string=_('Crop Cycle'),
+        help=_('Crop cycle derived from the related task to avoid duplication.'),
+    )
+
+    plot_id = fields.Many2one(
+        'agri.plot',
+        related='task_id.plot_id',
+        store=True,
+        readonly=True,
+        string=_('Plot'),
+        help=_('Plot derived from the related task.'),
+    )
+
     @api.model
     def create(self, vals):
         # Update equipment status if usage type is maintenance

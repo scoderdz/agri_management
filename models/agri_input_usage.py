@@ -17,14 +17,19 @@ class AgriInputUsage(models.Model):
     cycle_id = fields.Many2one(
         "agri.cycle",
         string=_("Crop Cycle"),
-        required=True,
-        ondelete="cascade"
+        related="task_id.cycle_id",
+        store=True,
+        readonly=True,
+        help=_("Crop cycle derived from the related task to avoid duplication."),
     )
 
     plot_id = fields.Many2one(
-        related="cycle_id.plot_id",
+        'agri.plot',
+        related='task_id.plot_id',
         store=True,
-        readonly=True
+        readonly=True,
+        string=_('Plot'),
+        help=_('Plot derived from the related task.'),
     )
 
     product_id = fields.Many2one(
