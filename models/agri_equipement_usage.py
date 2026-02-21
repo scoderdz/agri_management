@@ -16,6 +16,8 @@ class AgriEquipmentUsage(models.Model):
     ], string=_('Usage Type'), default='operation')
     notes = fields.Text(string=_('Notes'))
 
+    task_id = fields.Many2one('project.task', string=_('Related Task'), ondelete='set null')
+
     @api.model
     def create(self, vals):
         # Update equipment status if usage type is maintenance

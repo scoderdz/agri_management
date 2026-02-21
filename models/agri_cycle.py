@@ -66,7 +66,7 @@ class AgriCycle(models.Model):
         help=_("Additional notes or observations about the crop cycle."),
     )
     task_ids = fields.One2many(
-        comodel_name="agri.task",
+        comodel_name="project.task",
         inverse_name="cycle_id",
         string=_("Tasks"),
         help=_("Tasks associated with this crop cycle."),

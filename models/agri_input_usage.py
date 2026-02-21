@@ -57,6 +57,13 @@ class AgriInputUsage(models.Model):
         readonly=True
     )
 
+    task_id = fields.Many2one(
+        "project.task",
+        string=_("Related Task"),
+        ondelete="set null",
+        help=_("Optional link to the agricultural task that triggered this input usage."),
+    )
+
     state = fields.Selection([
         ("draft", _("Draft")),
         ("done", _("Applied")),
