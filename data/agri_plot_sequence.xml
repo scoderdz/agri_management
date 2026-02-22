@@ -1,0 +1,8 @@
+<odoo>
+    <record id="seq_agri_plot" model="ir.sequence">
+        <field name="name">Agricultural Plot</field>
+        <field name="code">agri.plot</field>
+        <field name="prefix">PLT/</field>
+        <field name="padding">5</field>
+    </record>
+</odoo>
