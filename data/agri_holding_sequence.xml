@@ -1,0 +1,8 @@
+<odoo>
+    <record id="seq_agri_holding" model="ir.sequence">
+        <field name="name">Agricultural Holding</field>
+        <field name="code">agri.holding</field>
+        <field name="prefix">HLD/</field>
+        <field name="padding">5</field>
+    </record>
+</odoo>

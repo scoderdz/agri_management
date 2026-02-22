@@ -1,4 +1,4 @@
-from odoo import models, fields, _
+from odoo import models, fields, api, _
 
 class AgriHolding(models.Model):
     _name = "agri.holding"
@@ -14,6 +14,7 @@ class AgriHolding(models.Model):
         string=_("Code"),
         required=True,
         unique=True,
+        default=lambda self: _("New"),
         help=_("Unique code for the agricultural holding."),
     )
     address = fields.Text(
@@ -47,3 +48,11 @@ class AgriHolding(models.Model):
             "The code must be unique across all agricultural holdings.",
         ),
     ]
+
+    @api.model
+    def create(self, vals):
+        if vals.get("name", _("New")) == _("New"):
+            vals["name"] = self.env["ir.sequence"].next_by_code(
+                "agri.holding"
+            ) or _("New")
+        return super().create(vals)
