@@ -1,0 +1,8 @@
+<odoo>
+    <record id="seq_agri_harvest" model="ir.sequence">
+        <field name="name">Agricultural Harvest</field>
+        <field name="code">agri.harvest</field>
+        <field name="prefix">HRV/</field>
+        <field name="padding">5</field>
+    </record>
+</odoo>
