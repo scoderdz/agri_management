@@ -20,7 +20,7 @@ class AgriInputUsage(models.Model):
         related="task_id.cycle_id",
         store=True,
         readonly=True,
-        help=_("Crop cycle derived from the related task to avoid duplication."),
+        help=_("Crop cycle derived from the related task"),
     )
 
     plot_id = fields.Many2one(

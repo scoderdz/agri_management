@@ -4,7 +4,7 @@ from odoo import models, fields, _
 class ProjectTask(models.Model):
     _inherit = "project.task"
     _description = _("Agricultural Task")
-    _order = "date desc, id desc"
+    _order = "date_end desc, id desc"
 
     cycle_id = fields.Many2one(
         comodel_name="agri.cycle",
@@ -12,6 +12,7 @@ class ProjectTask(models.Model):
         required=True,
         help=_("The agricultural cycle where this task is performed."),
     )
+
     task_type = fields.Selection(
         string=_("Task Type"),
         selection=[
@@ -73,16 +74,19 @@ class AgriTaskInputRecommendation(models.Model):
         required=True,
         ondelete="cascade",
     )
+
     product_id = fields.Many2one(
         comodel_name="product.product",
         string=_("Input Product"),
         required=True,
         domain="[('is_agricultural_input','=',True)]",
     )
+
     recommended_qty = fields.Float(
         string=_("Recommended Quantity"),
         help=_("Quantity recommended for the task (in the specified UoM)."),
     )
+
     uom_id = fields.Many2one(
         comodel_name="uom.uom",
         string=_("Unit of Measure"),
