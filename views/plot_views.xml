@@ -1,0 +1,50 @@
+<odoo>
+    <data>
+
+
+        <record id="view_agri_plot_tree" model="ir.ui.view">
+            <field name="name">agri.plot.tree</field>
+            <field name="model">agri.plot</field>
+            <field name="arch" type="xml">
+                <tree string="Agricultural Plots">
+                    <field name="name"/>
+                    <field name="code"/>
+                    <field name="holding_id"/>
+                    <field name="area_hectares"/>
+                    <field name="soil_type"/>
+                    <field name="irrigation_type"/>
+                </tree>
+            </field>
+        </record>
+
+        <record id="view_agri_plot_form" model="ir.ui.view">
+            <field name="name">agri.plot.form</field>
+            <field name="model">agri.plot</field>
+            <field name="arch" type="xml">
+                <form string="Agricultural Plot">
+                    <sheet>
+                        <group>
+                            <field name="name"/>
+                            <field name="code" readonly="1"/>
+                            <field name="holding_id"/>
+                            <field name="area_hectares"/>
+                            <field name="soil_type"/>
+                            <field name="irrigation_type"/>
+                            <field name="gps_coordinates"/>
+                        </group>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <record id="action_agri_plot" model="ir.actions.act_window">
+            <field name="name">Agricultural Plots</field>
+            <field name="res_model">agri.plot</field>
+            <field name="view_mode">tree,form</field>
+            <field name="help" type="html">
+                <p>Manage agricultural plots.</p>
+            </field>
+        </record>
+
+    </data>
+</odoo>
