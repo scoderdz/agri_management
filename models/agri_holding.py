@@ -58,8 +58,8 @@ class AgriHolding(models.Model):
 
     @api.model
     def create(self, vals):
-        if vals.get("name", _("New")) == _("New"):
-            vals["name"] = self.env["ir.sequence"].next_by_code(
+        if vals.get("code", _("New")) == _("New"):
+            vals["code"] = self.env["ir.sequence"].next_by_code(
                 "agri.holding"
             ) or _("New")
         return super().create(vals)
