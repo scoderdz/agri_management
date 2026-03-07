@@ -1,4 +1,4 @@
-from odoo import models, fields, _
+from odoo import models, fields, api, _
 
 class AgriCycle(models.Model):
     _name = "agri.cycle"
@@ -84,6 +84,12 @@ class AgriCycle(models.Model):
         help=_("Tasks associated with this crop cycle."),
     )
 
+    project_id = fields.Many2one(
+        comodel_name="project.project",
+        string=_("Related Project"),
+        help=_("The project associated with this crop cycle."),
+    )
+
     harvest_ids = fields.One2many(
         comodel_name="agri.harvest",
         inverse_name="cycle_id",
@@ -96,6 +102,15 @@ class AgriCycle(models.Model):
         compute="_compute_total_harvest",
         help=_("Total quantity of harvested products for this crop cycle."),
     )
+
+    @api.model
+    def create(self, vals):
+        cycle = super().create(vals)
+        project = self.env["project.project"].create({
+                "name": f"Operations - {cycle.name}",
+                })
+        cycle.project_id = project.id
+        return cycle
 
     def _compute_total_harvest(self):
         for rec in self:

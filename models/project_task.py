@@ -13,6 +13,15 @@ class ProjectTask(models.Model):
         help=_("The agricultural cycle where this task is performed."),
     )
 
+    project_id = fields.Many2one(
+        comodel_name="project.project",
+        string=_("Project"),
+        related="cycle_id.project_id",
+        store=True,
+        readonly=True,
+        help=_("Project is derived from the related agricultural cycle."),
+    )
+    
     task_type = fields.Selection(
         string=_("Task Type"),
         selection=[
