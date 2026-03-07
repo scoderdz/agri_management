@@ -34,6 +34,8 @@ class AgriCrop(models.Model):
     _name = "agri.crop"
     _description = _("Agricultural Crop Variety")
     _order = "crop_species_id, variety"
+    _rec_name = "variety"
+    _display_name = "variety"
 
     crop_species_id = fields.Many2one(
         comodel_name="agri.crop.species",
@@ -41,17 +43,6 @@ class AgriCrop(models.Model):
         required=True,
         ondelete="cascade",
         help=_("Crop species this variety belongs to."),
-    )
-
-    name = fields.Char(
-        string=_("Name"),
-        required=True,
-        help=_("Name for the agricultural crop."),
-    )
-
-    scientific_name = fields.Char(
-        string=_("Scientific Name"),
-        help=_("Scientific (Latin) name of the crop."),
     )
 
     variety = fields.Char(
