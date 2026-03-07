@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+  <data>
+
+    <record id="view_agri_crop_species_tree" model="ir.ui.view">
+      <field name="name">agri.crop.species.tree</field>
+      <field name="model">agri.crop.species</field>
+      <field name="arch" type="xml">
+        <tree string="Crop Species">
+          <field name="name"/>
+          <field name="scientific_name"/>
+          <field name="crop_type"/>
+        </tree>
+      </field>
+    </record>
+
+    <record id="view_agri_crop_species_form" model="ir.ui.view">
+      <field name="name">agri.crop.species.form</field>
+      <field name="model">agri.crop.species</field>
+      <field name="arch" type="xml">
+        <form string="Crop Species">
+          <sheet>
+            <group>
+              <field name="name"/>
+              <field name="scientific_name"/>
+              <field name="crop_type"/>
+            </group>
+          </sheet>
+        </form>
+      </field>
+    </record>
+
+    <record id="action_agri_crop_species" model="ir.actions.act_window">
+      <field name="name">Crop Species</field>
+      <field name="res_model">agri.crop.species</field>
+      <field name="view_mode">tree,form</field>
+      <field name="view_id" ref="view_agri_crop_species_tree"/>
+    </record>
+
+
+    <record id="view_agri_crop_tree" model="ir.ui.view">
+      <field name="name">agri.crop.tree</field>
+      <field name="model">agri.crop</field>
+      <field name="arch" type="xml">
+        <tree string="Crop Varieties">
+          <field name="crop_species_id"/>
+          <field name="variety"/>
+          <field name="product_id"/>
+        </tree>
+      </field>
+    </record>
+
+    <record id="view_agri_crop_form" model="ir.ui.view">
+      <field name="name">agri.crop.form</field>
+      <field name="model">agri.crop</field>
+      <field name="arch" type="xml">
+        <form string="Crop Variety">
+          <sheet>
+            <group>
+              <field name="crop_species_id"/>
+              <field name="variety"/>
+              <field name="product_id"/>
+            </group>
+            <group>
+              <field name="growth_duration_days"/>
+              <field name="optimal_soil_ph"/>
+              <field name="water_requirement_mm"/>
+            </group>
+          </sheet>
+        </form>
+      </field>
+    </record>
+
+    <record id="action_agri_crop" model="ir.actions.act_window">
+      <field name="name">Crop Varieties</field>
+      <field name="res_model">agri.crop</field>
+      <field name="view_mode">tree,form</field>
+      <field name="view_id" ref="view_agri_crop_tree"/>
+    </record>
+
+  </data>
+</odoo>
