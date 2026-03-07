@@ -96,7 +96,9 @@ class AgriInputUsage(models.Model):
             raise UserError(_("No warehouse configured."))
 
         source_location = warehouse.lot_stock_id
-        destination_location = self.env.ref("stock.stock_location_consumption")
+        destination_location = self.env['stock.location'].search([('usage', '=', 'production')], limit=1)
+        if not destination_location:
+            raise UserError(_("Production location not found."))
 
         move = self.env["stock.move"].create({
             "name": record.name,
