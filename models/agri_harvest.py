@@ -90,10 +90,12 @@ class AgriHarvest(models.Model):
             ) or _("New")
         return super().create(vals)
     
-    def action_confirm(self):
-        for rec in self:
+    def action_apply(self):
+        for record in self:
+            if record.state != "draft":
+                raise UserError(_("Only draft records can be applied."))
 
-            if rec.quantity <= 0:
+            if record.quantity <= 0:
                 raise UserError(_("Quantity must be greater than zero."))
 
             warehouse = self.env["stock.warehouse"].search([], limit=1)
@@ -101,28 +103,27 @@ class AgriHarvest(models.Model):
             if not warehouse:
                 raise UserError(_("No warehouse configured."))
 
-            production_location = self.env.ref(
-                "stock.stock_location_production"
-            )
+            production_location = self.env['stock.location'].search([('usage', '=', 'production')], limit=1)
+            if not production_location:
+                raise UserError(_("Production location not found."))
 
             move = self.env["stock.move"].create({
-                "name": rec.name,
-                "product_id": rec.product_id.id,
-                "product_uom_qty": rec.quantity,
-                "product_uom": rec.uom_id.id,
+                "name": record.name,
+                "product_id": record.product_id.id,
+                "product_uom_qty": record.quantity,
+                "product_uom": record.uom_id.id,
                 "location_id": production_location.id,
                 "location_dest_id": warehouse.lot_stock_id.id,
-                "company_id": rec.company_id.id,
             })
 
             move._action_confirm()
             move._action_done()
 
-            rec.move_id = move.id
-            rec.state = "done"
+            record.move_id = move.id
+            record.state = "done"
     
     def action_cancel(self):
-        for rec in self:
-            if rec.move_id:
-                rec.move_id._action_cancel()
-            rec.state = "cancel"
+        for record in self:
+            if record.move_id:
+                record.move_id._action_cancel()
+            record.state = "cancel"
