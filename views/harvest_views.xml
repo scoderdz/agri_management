@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+  <data>
+
+    <record id="view_agri_harvest_tree" model="ir.ui.view">
+      <field name="name">agri.harvest.tree</field>
+      <field name="model">agri.harvest</field>
+      <field name="arch" type="xml">
+        <tree string="Harvests">
+          <field name="name"/>
+          <field name="task_id"/>
+          <field name="cycle_id"/>
+          <field name="product_id"/>
+          <field name="quantity"/>
+          <field name="harvest_date"/>
+          <field name="state"/>
+        </tree>
+      </field>
+    </record>
+
+    <record id="view_agri_harvest_form" model="ir.ui.view">
+      <field name="name">agri.harvest.form</field>
+      <field name="model">agri.harvest</field>
+      <field name="arch" type="xml">
+        <form string="Harvest">
+          <header>
+            <button name="action_apply" string="Apply" type="object" class="btn-primary" invisible="state != 'draft'"/>
+            <button name="action_cancel" string="Cancel" type="object" class="btn-secondary" invisible="state != 'draft'"/>
+            <field name="state" widget="statusbar"/>
+          </header>
+          <sheet>
+            <group>
+              <field name="name" readonly="1"/>
+              <field name="task_id"/>
+              <field name="cycle_id"/>
+              <field name="plot_id"/>
+              <field name="product_id"/>
+              <field name="quantity"/>
+              <field name="uom_id"/>
+              <field name="harvest_date"/>
+            </group>
+          </sheet>
+        </form>
+      </field>
+    </record>
+
+    <record id="action_agri_harvest" model="ir.actions.act_window">
+      <field name="name">Harvests</field>
+      <field name="res_model">agri.harvest</field>
+      <field name="view_mode">tree,form</field>
+      <field name="view_id" ref="view_agri_harvest_tree"/>
+    </record>
+
+  </data>
+</odoo>
