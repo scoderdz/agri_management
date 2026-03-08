@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+  <data>
+
+    <record id="view_agri_equipment_usage_tree" model="ir.ui.view">
+      <field name="name">agri.equipment.usage.tree</field>
+      <field name="model">agri.equipment.usage</field>
+      <field name="arch" type="xml">
+        <tree string="Equipment Usage">
+          <field name="task_id"/>
+          <field name="equipment_id"/>
+          <field name="date"/>
+          <field name="hours"/>
+          <field name="usage_type"/>
+        </tree>
+      </field>
+    </record>
+
+    <record id="view_agri_equipment_usage_form" model="ir.ui.view">
+      <field name="name">agri.equipment.usage.form</field>
+      <field name="model">agri.equipment.usage</field>
+      <field name="arch" type="xml">
+        <form string="Equipment Usage">
+          <sheet>
+            <group>
+              <field name="task_id"/>
+              <field name="cycle_id"/>
+              <field name="plot_id"/>
+              <field name="equipment_id"/>
+              <field name="user_id"/>
+              <field name="date"/>
+              <field name="hours"/>
+              <field name="usage_type"/>
+              <field name="notes"/>
+            </group>
+          </sheet>
+        </form>
+      </field>
+    </record>
+
+    <record id="action_agri_equipment_usage" model="ir.actions.act_window">
+      <field name="name">Equipment Usage</field>
+      <field name="res_model">agri.equipment.usage</field>
+      <field name="view_mode">tree,form</field>
+      <field name="view_id" ref="view_agri_equipment_usage_tree"/>
+    </record>
+
+  </data>
+</odoo>
