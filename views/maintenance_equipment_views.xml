@@ -1,0 +1,107 @@
+<odoo>
+  <data>
+
+    <record id="view_maintenance_equipment_tree_agri" model="ir.ui.view">
+      <field name="name">maintenance.equipment.tree.agri</field>
+      <field name="model">maintenance.equipment</field>
+      <field name="inherit_id" ref="maintenance.hr_equipment_view_tree"/>
+      <field name="mode">primary</field>
+      <field name="priority" eval="20"/>
+      <field name="arch" type="xml">
+        <xpath expr="//tree" position="inside">
+          <field name="equipment_type"/>
+          <field name="power_source"/>
+          <field name="total_hours"/>
+          <field name="activity_state"/>
+        </xpath>
+      </field>
+    </record>
+
+    <record id="view_maintenance_equipment_form_agri" model="ir.ui.view">
+      <field name="name">maintenance.equipment.form.agri</field>
+      <field name="model">maintenance.equipment</field>
+      <field name="inherit_id" ref="maintenance.hr_equipment_view_form"/>
+      <field name="mode">primary</field>
+      <field name="priority" eval="20"/>
+      <field name="arch" type="xml">
+        <xpath expr="//sheet" position="before">
+          <header>
+            <field name="is_agricultural_equipment" invisible="1"/>
+            <field name="total_hours" readonly="1" class="o_stat_info"/>
+          </header>
+        </xpath>
+        <xpath expr="//form/sheet/group[1]/group[1]" position="inside">
+          <field name="equipment_type"/>
+          <field name="power_source"/>
+        </xpath>
+        <xpath expr="//form/sheet/group[1]/group[2]" position="inside">
+          <field name="capacity"/>
+          <field name="capacity_unit"/>
+          <field name="working_area"/>
+          <field name="fuel_consumption"/>
+          <field name="fuel_type"/>
+        </xpath>
+        <xpath expr="//form/sheet/notebook" position="inside">
+          <page string="Usage">
+            <field name="usage_ids">
+              <tree editable="bottom">
+                <field name="date"/>
+                <field name="user_id"/>
+                <field name="task_id"/>
+                <field name="hours"/>
+                <field name="usage_type"/>
+                <field name="notes"/>
+              </tree>
+              <form string="Equipment Usage">
+                <sheet>
+                  <group>
+                    <field name="date"/>
+                    <field name="user_id"/>
+                    <field name="task_id"/>
+                    <field name="hours"/>
+                    <field name="usage_type"/>
+                    <field name="notes"/>
+                  </group>
+                </sheet>
+              </form>
+            </field>
+          </page>
+          <page string="Notes">
+            <field name="notes" colspan="4"/>
+          </page>
+        </xpath>
+        <xpath expr="//form/sheet/notebook/page[@name='maintenance']/group/group[@name='statistics']" position="inside">
+          <field name="latest_failure_date"/>
+        </xpath>
+      </field>
+    </record>
+
+    <record id="view_maintenance_equipment_search_agri" model="ir.ui.view">
+      <field name="name">maintenance.equipment.search.agri</field>
+      <field name="model">maintenance.equipment</field>
+      <field name="inherit_id" ref="maintenance.hr_equipment_view_search"/>
+      <field name="mode">primary</field>
+      <field name="arch" type="xml">
+        <xpath expr="//search" position="inside">
+          <field name="equipment_type"/>
+          <field name="location"/>
+          <filter name="agri_only" string="Agricultural" domain="[('is_agricultural_equipment','=',True)]" />
+        </xpath>
+      </field>
+    </record>
+
+
+    <record id="action_maintenance_equipment_agri" model="ir.actions.act_window">
+      <field name="name">Equipment (Agricultural)</field>
+      <field name="res_model">maintenance.equipment</field>
+      <field name="view_mode">kanban,tree,form,search</field>
+      <field name="view_ids" eval="[(5,0,0),
+        (0,0,{'view_mode':'tree','view_id':ref('view_maintenance_equipment_tree_agri')}),
+        (0,0,{'view_mode':'form','view_id':ref('view_maintenance_equipment_form_agri')})]"/>
+      <field name="domain">[('is_agricultural_equipment','=',True)]</field>
+      <field name="context">{'search_default_agri_only': 1}</field>
+      <field name="search_view_id" ref="view_maintenance_equipment_search_agri"/>
+    </record>
+
+  </data>
+</odoo>
