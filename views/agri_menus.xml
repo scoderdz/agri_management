@@ -1,0 +1,126 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <menuitem
+            id="menu_agri_management"
+            name="Agricultural Management"
+            web_icon="agri_management,static/description/icon.png"
+            sequence="100"
+        />
+
+        <menuitem
+            id="menu_agri_holding"
+            name="Holdings"
+            parent="menu_agri_management"
+            action="action_agri_holding"
+            sequence="10"
+        />
+
+        <menuitem
+            id="menu_agri_plot"
+            name="Plots"
+            parent="menu_agri_management"
+            action="action_agri_plot"
+            sequence="20"
+        />
+
+        <menuitem
+            id="menu_agri_crops"
+            name="Crops"
+            parent="menu_agri_management"
+            sequence="30"
+        />
+
+        <menuitem
+            id="menu_agri_crop_species"
+            name="Crop Species"
+            parent="menu_agri_crops"
+            action="action_agri_crop_species"
+            sequence="10"
+        />
+
+        <menuitem
+            id="menu_agri_crop"
+            name="Crop Varieties"
+            parent="menu_agri_crops"
+            action="action_agri_crop"
+            sequence="20"
+        />
+
+        <menuitem
+            id="menu_agri_operations"
+            name="Operations"
+            parent="menu_agri_management"
+            sequence="40"
+        />
+
+        <menuitem
+            id="menu_agri_cycle"
+            name="Crop Cycles"
+            parent="menu_agri_operations"
+            action="action_agri_cycle"
+            sequence="10"
+        />
+
+        <menuitem
+            id="menu_agri_task"
+            name="Agricultural Tasks"
+            parent="menu_agri_operations"
+            action="action_project_task_agri"
+            sequence="20"
+        />
+
+        <menuitem
+            id="menu_agri_production"
+            name="Production"
+            parent="menu_agri_management"
+            sequence="50"
+        />
+
+        <menuitem
+            id="menu_agri_harvest"
+            name="Harvests"
+            parent="menu_agri_production"
+            action="action_agri_harvest"
+            sequence="10"
+        />
+
+        <menuitem
+            id="menu_agri_input_usage"
+            name="Input Usage"
+            parent="menu_agri_production"
+            action="action_agri_input_usage"
+            sequence="20"
+        />
+
+        <menuitem
+            id="menu_agri_equipment"
+            name="Equipment"
+            parent="menu_agri_management"
+            sequence="60"
+        />
+
+        <menuitem
+            id="menu_agri_equipment_list"
+            name="Equipment"
+            parent="menu_agri_equipment"
+            action="action_maintenance_equipment_agri"
+            sequence="10"
+        />
+
+        <menuitem
+            id="menu_agri_equipment_usage"
+            name="Equipment Usage"
+            parent="menu_agri_equipment"
+            action="action_agri_equipment_usage"
+            sequence="20"
+        />
+
+        <menuitem
+            id="menu_agri_reports"
+            name="Reports"
+            parent="menu_agri_management"
+            sequence="70"
+        />
+    </data>
+</odoo>
